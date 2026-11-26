@@ -48,6 +48,13 @@ class CloudCourtTests(unittest.TestCase):
         self.assertEqual(run(self.db,'contract',x)['decision'],'flow_admitted')
         self.assertEqual(run(self.db,'contract',dict(x,amount=51))['decision'],'event_identity_conflict')
         self.assertEqual(one(self.db,"SELECT COUNT(*) n FROM flow_admissions WHERE id='flow-a'")['n'],1)
+    def test_borrowed_window_repayment_preserves_old_flow_receipt(self):
+        self.normal()
+        result=run(self.db,'contract',{'event_id':'repay-on-time','op':'repay','loan':'loan-a','at':30})
+        self.assertEqual(result['decision'],'loan_repaid')
+        self.assertEqual(one(self.db,"SELECT status FROM burst_loans WHERE id='loan-a'")['status'],'repaid')
+        self.assertEqual(one(self.db,"SELECT status FROM flow_admissions WHERE id='flow-a'")['status'],'accepted')
+        self.assertEqual(run(self.db,'contract',{'event_id':'new-flow-after-repay','op':'admit','id':'new-flow-after-repay','contract':'contract-a','at':30,'amount':1})['decision'],'flow_denied')
     def test_fault_changes_contract_and_loan_decision(self):
         self.normal();self.fixture('capacity-failure')
         results=self.fixture('contract-failure')
