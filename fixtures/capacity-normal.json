@@ -1,0 +1,35 @@
+[
+  {
+    "subsystem": "capacity",
+    "event_id": "cap-1",
+    "op": "sample",
+    "id": "cap-1",
+    "link": "link-a",
+    "generation": 1,
+    "at": 0,
+    "capacity": 100,
+    "source": "fabric-probe"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-a",
+    "op": "reserve",
+    "id": "reserve-a",
+    "link": "link-a",
+    "tenant": "tenant-a",
+    "start": 10,
+    "ends": 30,
+    "amount": 40
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-b",
+    "op": "reserve",
+    "id": "reserve-b",
+    "link": "link-a",
+    "tenant": "tenant-b",
+    "start": 10,
+    "ends": 30,
+    "amount": 30
+  }
+]

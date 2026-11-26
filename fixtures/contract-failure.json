@@ -1,0 +1,148 @@
+[
+  {
+    "subsystem": "capacity",
+    "event_id": "cap-1",
+    "op": "sample",
+    "id": "cap-1",
+    "link": "link-a",
+    "generation": 1,
+    "at": 0,
+    "capacity": 100,
+    "source": "fabric-probe"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-a",
+    "op": "reserve",
+    "id": "reserve-a",
+    "link": "link-a",
+    "tenant": "tenant-a",
+    "start": 10,
+    "ends": 30,
+    "amount": 40
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-b",
+    "op": "reserve",
+    "id": "reserve-b",
+    "link": "link-a",
+    "tenant": "tenant-b",
+    "start": 10,
+    "ends": 30,
+    "amount": 30
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "contract-a",
+    "op": "sign",
+    "id": "contract-a",
+    "tenant": "tenant-a",
+    "link": "link-a",
+    "generation": 1,
+    "start": 10,
+    "ends": 30,
+    "guarantee": 40,
+    "burst_allowed": true
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "contract-b",
+    "op": "sign",
+    "id": "contract-b",
+    "tenant": "tenant-b",
+    "link": "link-a",
+    "generation": 1,
+    "start": 10,
+    "ends": 30,
+    "guarantee": 30,
+    "burst_allowed": false
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "loan-a",
+    "op": "borrow",
+    "id": "loan-a",
+    "contract": "contract-a",
+    "start": 10,
+    "ends": 30,
+    "amount": 20
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "flow-a",
+    "op": "admit",
+    "id": "flow-a",
+    "contract": "contract-a",
+    "at": 15,
+    "amount": 50
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "flow-b",
+    "op": "admit",
+    "id": "flow-b",
+    "contract": "contract-b",
+    "at": 15,
+    "amount": 30
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "fault-1",
+    "op": "fault",
+    "id": "fault-1",
+    "link": "link-a",
+    "start": 10,
+    "ends": 20,
+    "capacity": 60,
+    "receipt": "fabric-incident-1"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "stale-cap",
+    "op": "sample",
+    "id": "stale-cap",
+    "link": "link-a",
+    "generation": 1,
+    "at": 12,
+    "capacity": 150,
+    "source": "late-probe"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-denied",
+    "op": "reserve",
+    "id": "reserve-denied",
+    "link": "link-a",
+    "tenant": "tenant-c",
+    "start": 10,
+    "ends": 20,
+    "amount": 20
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "loan-denied",
+    "op": "borrow",
+    "id": "loan-denied",
+    "contract": "contract-a",
+    "start": 10,
+    "ends": 20,
+    "amount": 10
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "flow-denied",
+    "op": "admit",
+    "id": "flow-denied",
+    "contract": "contract-a",
+    "at": 16,
+    "amount": 5
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "repay-too-soon",
+    "op": "repay",
+    "loan": "loan-a",
+    "at": 19
+  }
+]

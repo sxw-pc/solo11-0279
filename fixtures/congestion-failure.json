@@ -1,0 +1,254 @@
+[
+  {
+    "subsystem": "capacity",
+    "event_id": "cap-1",
+    "op": "sample",
+    "id": "cap-1",
+    "link": "link-a",
+    "generation": 1,
+    "at": 0,
+    "capacity": 100,
+    "source": "fabric-probe"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-a",
+    "op": "reserve",
+    "id": "reserve-a",
+    "link": "link-a",
+    "tenant": "tenant-a",
+    "start": 10,
+    "ends": 30,
+    "amount": 40
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-b",
+    "op": "reserve",
+    "id": "reserve-b",
+    "link": "link-a",
+    "tenant": "tenant-b",
+    "start": 10,
+    "ends": 30,
+    "amount": 30
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "contract-a",
+    "op": "sign",
+    "id": "contract-a",
+    "tenant": "tenant-a",
+    "link": "link-a",
+    "generation": 1,
+    "start": 10,
+    "ends": 30,
+    "guarantee": 40,
+    "burst_allowed": true
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "contract-b",
+    "op": "sign",
+    "id": "contract-b",
+    "tenant": "tenant-b",
+    "link": "link-a",
+    "generation": 1,
+    "start": 10,
+    "ends": 30,
+    "guarantee": 30,
+    "burst_allowed": false
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "loan-a",
+    "op": "borrow",
+    "id": "loan-a",
+    "contract": "contract-a",
+    "start": 10,
+    "ends": 30,
+    "amount": 20
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "flow-a",
+    "op": "admit",
+    "id": "flow-a",
+    "contract": "contract-a",
+    "at": 15,
+    "amount": 50
+  },
+  {
+    "subsystem": "contract",
+    "event_id": "flow-b",
+    "op": "admit",
+    "id": "flow-b",
+    "contract": "contract-b",
+    "at": 15,
+    "amount": 30
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "fault-1",
+    "op": "fault",
+    "id": "fault-1",
+    "link": "link-a",
+    "start": 10,
+    "ends": 20,
+    "capacity": 60,
+    "receipt": "fabric-incident-1"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "stale-cap",
+    "op": "sample",
+    "id": "stale-cap",
+    "link": "link-a",
+    "generation": 1,
+    "at": 12,
+    "capacity": 150,
+    "source": "late-probe"
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "reserve-denied",
+    "op": "reserve",
+    "id": "reserve-denied",
+    "link": "link-a",
+    "tenant": "tenant-c",
+    "start": 10,
+    "ends": 20,
+    "amount": 20
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "window-fault",
+    "op": "window",
+    "id": "window-fault",
+    "link": "link-a",
+    "start": 10,
+    "ends": 20
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "fault-a1",
+    "op": "flow",
+    "id": "fault-a1",
+    "window": "window-fault",
+    "tenant": "tenant-a",
+    "at": 15,
+    "amount": 50,
+    "source": "switch-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "fault-b1",
+    "op": "flow",
+    "id": "fault-b1",
+    "window": "window-fault",
+    "tenant": "tenant-b",
+    "at": 15,
+    "amount": 30,
+    "source": "switch-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "fault-a2",
+    "op": "flow",
+    "id": "fault-a2",
+    "window": "window-fault",
+    "tenant": "tenant-a",
+    "at": 16,
+    "amount": 50,
+    "source": "switch-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "fault-b2",
+    "op": "flow",
+    "id": "fault-b2",
+    "window": "window-fault",
+    "tenant": "tenant-b",
+    "at": 16,
+    "amount": 30,
+    "source": "switch-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "fault-judge",
+    "op": "judge",
+    "window": "window-fault"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "settle-a",
+    "op": "settle",
+    "case": "window-fault:1:tenant-a"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "settle-b",
+    "op": "settle",
+    "case": "window-fault:1:tenant-b"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "late-a",
+    "op": "flow",
+    "id": "late-a",
+    "window": "window-fault",
+    "tenant": "tenant-a",
+    "at": 17,
+    "amount": 50,
+    "source": "late-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "late-b",
+    "op": "flow",
+    "id": "late-b",
+    "window": "window-fault",
+    "tenant": "tenant-b",
+    "at": 17,
+    "amount": 30,
+    "source": "late-counter"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "rejudge",
+    "op": "judge",
+    "window": "window-fault"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "settle2-a",
+    "op": "settle",
+    "case": "window-fault:2:tenant-a"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "settle2-b",
+    "op": "settle",
+    "case": "window-fault:2:tenant-b"
+  },
+  {
+    "subsystem": "congestion",
+    "event_id": "degrade-future",
+    "op": "degrade",
+    "id": "degrade-future",
+    "window": "window-fault",
+    "start": 20,
+    "ends": 30,
+    "capacity": 80
+  },
+  {
+    "subsystem": "capacity",
+    "event_id": "future-reserve",
+    "op": "reserve",
+    "id": "future-reserve",
+    "link": "link-a",
+    "tenant": "tenant-c",
+    "start": 20,
+    "ends": 30,
+    "amount": 20
+  }
+]
