@@ -45,7 +45,7 @@ def handle(db,x):
             contract_totals[r['tenant']]=contract_totals.get(r['tenant'],0)+r['amount']
         total_reserved=sum(contract_totals.values())
         deficits=max(0,total_reserved-cap)
-        actual=rows(db,'SELECT tenant,MAX(amount) amount FROM flow_evidence WHERE window=? GROUP BY tenant',(window['id'],))
+        actual=rows(db,'SELECT tenant,at,SUM(amount) amount FROM flow_evidence WHERE window=? GROUP BY tenant,at',(window['id'],))
         liability=[]
         if faults and deficits:
             loss=deficits*(window['ends']-window['start'])
@@ -57,10 +57,13 @@ def handle(db,x):
                 amount+=int(tenant in bonus)
                 if amount:liability.append((tenant,amount,'platform'))
         else:
+            excess_by_tenant={}
             for item in actual:
-                admitted=one(db,"SELECT SUM(amount) n FROM flow_admissions WHERE tenant=? AND link=? AND at>=? AND at<? AND status='accepted'",(item['tenant'],window['link'],window['start'],window['ends']))['n'] or 0
+                admitted=one(db,"SELECT SUM(amount) n FROM flow_admissions WHERE tenant=? AND link=? AND at=? AND status='accepted'",(item['tenant'],window['link'],item['at']))['n'] or 0
                 excess=max(0,item['amount']-admitted)
-                if excess:liability.append((item['tenant'],excess*(window['ends']-window['start']),'tenant'))
+                excess_by_tenant[item['tenant']]=max(excess_by_tenant.get(item['tenant'],0),excess)
+            for tenant,excess in sorted(excess_by_tenant.items()):
+                if excess:liability.append((tenant,excess*(window['ends']-window['start']),'tenant'))
         db.execute("UPDATE compensation_cases SET status='superseded' WHERE window=? AND status IN ('proposed','review')",(window['id'],))
         for tenant,amount,liable in liability:
             case_id=f"{window['id']}:{window['generation']}:{tenant}"

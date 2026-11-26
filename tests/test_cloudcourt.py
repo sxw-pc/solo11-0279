@@ -77,6 +77,8 @@ class CloudCourtTests(unittest.TestCase):
         self.assertEqual(sum(x['amount'] for x in cases),100)
     def test_tenant_excess_has_different_liability_from_platform_fault(self):
         self.normal()
+        run(self.db,'contract',{'event_id':'flow-a-16','op':'admit','id':'flow-a-16','contract':'contract-a','at':16,'amount':50})
+        run(self.db,'contract',{'event_id':'flow-b-16','op':'admit','id':'flow-b-16','contract':'contract-b','at':16,'amount':30})
         make=lambda event_id,op,**kw:run(self.db,'congestion',{'event_id':event_id,'op':op,**kw})
         self.assertEqual(make('tenant-window','window',id='tenant-window',link='link-a',start=10,ends=20)['decision'],'window_observing')
         for at in (15,16):
@@ -85,6 +87,16 @@ class CloudCourtTests(unittest.TestCase):
         result=make('tenant-judge','judge',window='tenant-window')
         self.assertEqual(result,{'decision':'congestion_judged','liability':2,'reason':'tenant_excess'})
         self.assertEqual({x['liable'] for x in rows(self.db,"SELECT liable FROM compensation_cases WHERE window='tenant-window'")},{'tenant'})
+    def test_new_guarantee_preempts_only_conflicting_burst_and_reviews_flow(self):
+        self.normal()
+        small=run(self.db,'capacity',{'event_id':'reserve-small','op':'reserve','id':'reserve-small','link':'link-a','tenant':'tenant-c','start':10,'ends':30,'amount':10})
+        self.assertEqual(small['decision'],'reservation_active')
+        self.assertEqual(one(self.db,"SELECT status FROM burst_loans WHERE id='loan-a'")['status'],'active')
+        large=run(self.db,'capacity',{'event_id':'reserve-large','op':'reserve','id':'reserve-large','link':'link-a','tenant':'tenant-d','start':10,'ends':30,'amount':20})
+        self.assertEqual(large['decision'],'reservation_active')
+        self.assertEqual(one(self.db,"SELECT status FROM burst_loans WHERE id='loan-a'")['status'],'review')
+        self.assertEqual(one(self.db,"SELECT status FROM flow_admissions WHERE id='flow-a'")['status'],'review')
+        self.assertEqual(one(self.db,"SELECT status FROM flow_admissions WHERE id='flow-b'")['status'],'accepted')
     def test_wrong_tenant_flow_cannot_use_other_reservation(self):
         self.normal()
         result=run(self.db,'contract',{'event_id':'contract-c','op':'sign','id':'contract-c','tenant':'tenant-c','link':'link-a','generation':1,'start':10,'ends':30,'guarantee':10,'burst_allowed':False})

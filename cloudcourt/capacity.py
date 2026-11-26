@@ -80,8 +80,11 @@ def handle(db,x):
         if spare is None:return {'decision':'unknown_link'}
         if x['amount']>spare:
             return {'decision':'reservation_denied','available':max(0,spare)}
+        spare_with_loans=available(db,x['link'],x['start'],x['ends'],include_loans=True)
         db.execute("INSERT INTO reservations VALUES(?,?,?,?,?,?,'active')",(x['id'],x['link'],x['tenant'],x['start'],x['ends'],x['amount']))
-        db.execute("UPDATE burst_loans SET status='review' WHERE link=? AND status='active' AND start<? AND ends>?",(x['link'],x['ends'],x['start']))
+        if spare_with_loans is not None and x['amount']>spare_with_loans:
+            db.execute("UPDATE burst_loans SET status='review' WHERE link=? AND status='active' AND start<? AND ends>?",(x['link'],x['ends'],x['start']))
+            db.execute("UPDATE flow_admissions SET status='review' WHERE link=? AND loan IN (SELECT id FROM burst_loans WHERE link=? AND status='review') AND status='accepted' AND at>=? AND at<?",(x['link'],x['link'],x['start'],x['ends']))
         return {'decision':'reservation_active','available':spare-x['amount']}
     if op=='release':
         reservation=one(db,'SELECT * FROM reservations WHERE id=?',(x['reservation'],))
