@@ -3,3 +3,10 @@ __pycache__/
 *.sqlite
 *.sqlite-*
 .venv/
+venv/
+node_modules/
+.pytest_cache/
+.coverage
+.benchmarks/
+.env
+dist/
