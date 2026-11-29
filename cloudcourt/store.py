@@ -5,15 +5,15 @@ from pathlib import Path
 
 BUSINESS_TABLES = ('links','capacity_samples','fault_windows','reservations',
                    'tenant_contracts','burst_loans','flow_admissions','congestion_windows',
-                   'flow_evidence','compensation_cases')
+                   'flow_evidence','compensation_cases','shared_sheets')
 
 def connect(path):
-    from . import capacity, contract, congestion
+    from . import capacity, contract, congestion, shared_rates
     db=sqlite3.connect(path)
     db.row_factory=sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON')
     db.execute('CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY,subsystem TEXT NOT NULL,payload TEXT NOT NULL,decision TEXT NOT NULL)')
-    for schema in (capacity.SCHEMA,contract.SCHEMA,congestion.SCHEMA):db.executescript(schema)
+    for schema in (capacity.SCHEMA,contract.SCHEMA,congestion.SCHEMA,shared_rates.SCHEMA):db.executescript(schema)
     db.commit()
     return db
 
@@ -25,8 +25,8 @@ def rows(db,sql,args=()):
     return [dict(x) for x in db.execute(sql,args).fetchall()]
 
 def run(db,subsystem,event):
-    from . import capacity, contract, congestion
-    if subsystem not in ('capacity','contract','congestion'):
+    from . import capacity, contract, congestion, shared_rates
+    if subsystem not in ('capacity','contract','congestion','shared'):
         raise ValueError('unknown subsystem')
     if not isinstance(event,dict) or not event.get('event_id') or not event.get('op'):
         raise ValueError('event_id and op required')
@@ -37,7 +37,7 @@ def run(db,subsystem,event):
         if old:
             db.rollback()
             return json.loads(old['decision']) if old['subsystem']==subsystem and old['payload']==raw else {'decision':'event_identity_conflict'}
-        handler={'capacity':capacity,'contract':contract,'congestion':congestion}[subsystem]
+        handler={'capacity':capacity,'contract':contract,'congestion':congestion,'shared':shared_rates}[subsystem]
         result=handler.handle(db,event)
         db.execute('INSERT INTO events VALUES(?,?,?,?)',(event['event_id'],subsystem,raw,json.dumps(result,ensure_ascii=False,sort_keys=True)))
         db.commit()

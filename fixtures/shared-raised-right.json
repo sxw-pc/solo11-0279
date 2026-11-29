@@ -1,0 +1,12 @@
+[
+  {"subsystem":"capacity","event_id":"sample-L","id":"sample-L","op":"sample","link":"L","generation":1,"at":0,"capacity":11,"source":"bench"},
+  {"subsystem":"capacity","event_id":"fault-L","id":"fault-L","op":"fault","link":"L","start":8,"ends":9,"capacity":9,"receipt":"bench"},
+  {"subsystem":"capacity","event_id":"sample-R","id":"sample-R","op":"sample","link":"R","generation":1,"at":0,"capacity":12,"source":"bench"},
+  {"subsystem":"capacity","event_id":"fault-R","id":"fault-R","op":"fault","link":"R","start":8,"ends":9,"capacity":10,"receipt":"bench"},
+  {"subsystem":"contract","event_id":"contract-AL","id":"contract-AL","op":"sign","link":"L","tenant":"A","generation":1,"start":8,"ends":9,"guarantee":6,"burst_allowed":false},
+  {"subsystem":"contract","event_id":"contract-BL","id":"contract-BL","op":"sign","link":"L","tenant":"B","generation":1,"start":8,"ends":9,"guarantee":6,"burst_allowed":false},
+  {"subsystem":"contract","event_id":"contract-BR","id":"contract-BR","op":"sign","link":"R","tenant":"B","generation":1,"start":8,"ends":9,"guarantee":6,"burst_allowed":false},
+  {"subsystem":"contract","event_id":"contract-CR","id":"contract-CR","op":"sign","link":"R","tenant":"C","generation":1,"start":8,"ends":9,"guarantee":6,"burst_allowed":false},
+  {"subsystem":"shared","event_id":"sheet-raised-joint","id":"sheet-raised-joint","op":"file","at":8,"policy":"joint","minimum":1,
+   "tenants":[{"tenant":"A","links":["L"],"cap":6},{"tenant":"B","links":["L","R"],"cap":6},{"tenant":"C","links":["R"],"cap":6}]}
+]

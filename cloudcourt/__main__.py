@@ -12,7 +12,7 @@ def fixture(db,subsystem,path):
 
 def main():
     parser=argparse.ArgumentParser(description='Offline east-west capacity and liability court')
-    parser.add_argument('subsystem',choices=('capacity','contract','congestion','demo','replay'))
+    parser.add_argument('subsystem',choices=('capacity','contract','congestion','shared','demo','replay'))
     parser.add_argument('--db',required=True)
     parser.add_argument('--fixture')
     args=parser.parse_args()
